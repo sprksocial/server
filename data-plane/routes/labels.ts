@@ -1,4 +1,4 @@
-import { noUndefinedVals } from "@atp/common";
+import { noUndefinedVals } from "@atproto/common";
 import { Database } from "../db/index.ts";
 
 export class Labels {

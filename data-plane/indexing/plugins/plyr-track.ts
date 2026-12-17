@@ -1,5 +1,5 @@
-import { Cid } from "@atp/lex";
-import { AtUri, normalizeDatetimeAlways } from "@atp/syntax";
+import { Cid } from "@atproto/lex";
+import { AtUri, normalizeDatetimeAlways } from "@atproto/syntax";
 import * as fm from "../../../lex/fm.ts";
 import { BackgroundQueue } from "../../background.ts";
 import { Database } from "../../db/index.ts";

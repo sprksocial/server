@@ -6,8 +6,8 @@ import type {
   DatetimeString,
   DidString,
   UriString,
-} from "@atp/lex";
-import { parseCid } from "@atp/lex/data";
+} from "@atproto/lex";
+import { parseCid } from "@atproto/lex-data";
 
 import { HydrationState } from "../hydration/index.ts";
 import { Label, Labels } from "../hydration/label.ts";
@@ -29,17 +29,17 @@ const AUTHOR_DID = "did:plc:author" as DidString;
 const CID =
   "bafyreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku" as CidString;
 
-const blob = {
+const blob: BlobRef = {
   $type: "blob",
-  ref: parseCid(CID),
+  ref: parseCid("bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"),
   mimeType: "image/jpeg",
   size: 1,
-} as unknown as BlobRef;
+};
 
-const audioBlob = {
+const audioBlob: BlobRef = {
   ...blob,
   mimeType: "audio/mpeg",
-} as unknown as BlobRef;
+};
 
 const selfLabels = (val: string): SelfLabels => ({
   $type: "com.atproto.label.defs#selfLabels",
@@ -167,6 +167,24 @@ Deno.test("view builders return hydrated and self labels", () => {
     views.reply(replyUri, state)?.labels?.map((label) => label.val),
     ["reply-label", "self-reply"],
   );
+  const notification = views.notification(
+    {
+      uri: replyUri,
+      cid: CID,
+      authorDid: AUTHOR_DID,
+      recipientDid: AUTHOR_DID,
+      reason: "reply",
+      reasonSubject: postUri,
+      sortAt: NOW_ISO,
+    },
+    undefined,
+    state,
+  );
+  const validated = so.sprk.notification.listNotifications.notification.parse(
+    notification,
+  );
+  assertEquals(validated.labels?.map((label) => label.val), ["reply-label"]);
+  assertEquals("subjectMedia" in validated.record, true);
   assertEquals(
     views.sound(soundUri, state)?.labels?.map((label) => label.val),
     ["sound-label", "self-sound"],

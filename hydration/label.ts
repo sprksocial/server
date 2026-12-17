@@ -1,4 +1,4 @@
-import { AtUri } from "@atp/syntax";
+import { AtUri } from "@atproto/syntax";
 import { DataPlane } from "../data-plane/index.ts";
 import * as com from "../lex/com.ts";
 import * as so from "../lex/so.ts";

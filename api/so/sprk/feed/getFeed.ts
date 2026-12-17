@@ -1,4 +1,4 @@
-import { noUndefinedVals } from "@atp/common";
+import { noUndefinedVals } from "@atproto/common";
 import { ResponseType, XrpcClient, XRPCError } from "@atp/xrpc";
 import {
   InvalidRequestError,

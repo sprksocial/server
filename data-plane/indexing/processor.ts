@@ -1,9 +1,10 @@
-import { Cid, l, lexParse, lexStringify } from "@atp/lex";
-import { parseCid } from "@atp/lex/data";
-import { AtUri } from "@atp/syntax";
+import { chunkArray } from "@atproto/common";
+import { type Cid, type l, lexParse, lexStringify } from "@atproto/lex";
+import { parseCid } from "@atproto/lex-data";
+import { AtUri } from "@atproto/syntax";
+
 import { BackgroundQueue } from "../background.ts";
 import { Database } from "../db/index.ts";
-import { chunkArray } from "@atp/common";
 import { PushService } from "../../utils/push.ts";
 
 // @NOTE re: insertions and deletions. Due to how record updates are handled,
@@ -14,13 +15,13 @@ type RecordProcessorOptions<TSchema extends l.RecordSchema, TRow> = {
     db: Database,
     uri: AtUri,
     cid: Cid,
-    obj: l.Infer<TSchema>,
+    obj: l.InferOutput<TSchema>,
     timestamp: string,
   ) => Promise<TRow | null>;
   findDuplicate: (
     db: Database,
     uri: AtUri,
-    obj: l.Infer<TSchema>,
+    obj: l.InferOutput<TSchema>,
   ) => Promise<AtUri | null> | AtUri | null;
   deleteFn: (db: Database, uri: AtUri) => Promise<TRow | null>;
   notifsForInsert: (obj: TRow) => Notif[];
@@ -84,11 +85,11 @@ export class RecordProcessor<TSchema extends l.RecordSchema, TRow> {
     return uri.collection === this.collection;
   }
 
-  matchesSchema<I>(obj: I): obj is I & l.Infer<TSchema> {
+  matchesSchema<I>(obj: I): obj is I & l.InferOutput<TSchema> {
     return this.options.schema.matches(obj);
   }
 
-  assertValidRecord(obj: unknown): asserts obj is l.Infer<TSchema> {
+  assertValidRecord(obj: unknown): asserts obj is l.InferOutput<TSchema> {
     this.options.schema.assert(obj);
   }
 

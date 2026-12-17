@@ -1,4 +1,4 @@
-import { AtUri } from "@atp/syntax";
+import { AtUri } from "@atproto/syntax";
 import * as app from "../lex/app.ts";
 import * as com from "../lex/com.ts";
 

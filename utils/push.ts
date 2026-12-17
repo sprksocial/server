@@ -1,4 +1,4 @@
-import { jsonStringToLex } from "@atp/lexicon";
+import { lexParse } from "@atproto/lex-json";
 import { PushToken, PushTokens } from "../data-plane/routes/push-tokens.ts";
 import { Database } from "../data-plane/db/index.ts";
 
@@ -414,7 +414,7 @@ export class PushService {
       const record = await this.db.models.Record.findOne({ uri }).lean();
       if (!record?.json) return "";
 
-      const parsed = jsonStringToLex(record.json) as {
+      const parsed = lexParse(record.json) as {
         text?: string;
         caption?: { text?: string };
       };
@@ -464,7 +464,7 @@ export class PushService {
       const record = await this.db.models.Record.findOne({ uri }).lean();
       if (!record?.json) return undefined;
 
-      const parsed = jsonStringToLex(record.json) as {
+      const parsed = lexParse(record.json) as {
         subject?: { uri?: unknown };
       };
       return typeof parsed.subject?.uri === "string"

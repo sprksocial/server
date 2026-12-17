@@ -5,9 +5,9 @@ import type {
   DatetimeString,
   DidString,
   UriString,
-} from "@atp/lex";
-import { parseCid } from "@atp/lex/data";
-import { AtUri } from "@atp/syntax";
+} from "@atproto/lex";
+import { parseCid } from "@atproto/lex-data";
+import { AtUri } from "@atproto/syntax";
 import { BackgroundQueue } from "../data-plane/background.ts";
 import { makePlugin as makePostPlugin } from "../data-plane/indexing/plugins/post.ts";
 import { makePlugin as makeReplyPlugin } from "../data-plane/indexing/plugins/reply.ts";

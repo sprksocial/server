@@ -1,6 +1,6 @@
-import { mapDefined } from "@atp/common";
-import type { DatetimeString, HandleString, UnknownObject } from "@atp/lex";
-import { INVALID_HANDLE } from "@atp/syntax";
+import { mapDefined } from "@atproto/common";
+import type { DatetimeString, HandleString, LexMap } from "@atproto/lex";
+import { INVALID_HANDLE } from "@atproto/syntax";
 import { Server } from "@atp/xrpc-server";
 
 import { AppContext } from "../../../../context.ts";
@@ -29,9 +29,7 @@ export default function (server: Server, ctx: AppContext) {
         return {
           did,
           handle: (info.handle ?? INVALID_HANDLE) as HandleString,
-          relatedRecords: profileRecord
-            ? [profileRecord as UnknownObject]
-            : undefined,
+          relatedRecords: profileRecord ? [profileRecord as LexMap] : undefined,
           indexedAt: (info.sortedAt ?? new Date(0))
             .toISOString() as DatetimeString,
         };

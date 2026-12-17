@@ -1,6 +1,5 @@
 import { Database } from "./db/index.ts";
 import { DidDocument } from "@atp/identity";
-import * as bytes from "@atp/bytes";
 import * as so from "../lex/so.ts";
 
 type ReplyRecord = so.sprk.feed.reply.Main;
@@ -233,7 +232,7 @@ export const unpackIdentityServices = (services: string) => {
 };
 
 export const unpackIdentityKeys = (keysBytes: Uint8Array) => {
-  const keysStr = bytes.toString(keysBytes, "utf8");
+  const keysStr = new TextDecoder().decode(keysBytes);
   if (!keysStr) return {};
   return JSON.parse(keysStr) as UnpackedKeys;
 };

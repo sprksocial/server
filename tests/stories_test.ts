@@ -9,8 +9,10 @@ import { createTestContext, TEST_USERS } from "./util.ts";
 type PostRecord = so.sprk.feed.post.Main;
 type StoryRecord = so.sprk.story.post.Main;
 
-const VALID_BLOB_CID =
+const VALID_RECORD_CID =
   "bafyreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku";
+const VALID_BLOB_CID =
+  "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku";
 
 Deno.test({
   name: "Stories",
@@ -267,7 +269,7 @@ Deno.test({
                 alt: "Hydrated post image",
               }],
             },
-            sound: { uri: soundUri, cid: VALID_BLOB_CID },
+            sound: { uri: soundUri, cid: VALID_RECORD_CID },
             createdAt: nowIso,
           };
           const storyRecord = {
@@ -289,16 +291,16 @@ Deno.test({
                 placement: {
                   frame: { x: 1000, y: 1000, w: 7000, h: 2500 },
                 },
-                post: { uri: postUri, cid: VALID_BLOB_CID },
+                post: { uri: postUri, cid: VALID_RECORD_CID },
               },
             ],
-            sound: { uri: soundUri, cid: VALID_BLOB_CID },
+            sound: { uri: soundUri, cid: VALID_RECORD_CID },
             createdAt: nowIso,
           };
 
           await ctx.db.models.Audio.create({
             uri: soundUri,
-            cid: VALID_BLOB_CID,
+            cid: VALID_RECORD_CID,
             authorDid: postAuthorDid,
             createdAt: nowIso,
             indexedAt: nowIso,
@@ -309,7 +311,7 @@ Deno.test({
 
           await ctx.db.models.Post.create({
             uri: postUri,
-            cid: VALID_BLOB_CID,
+            cid: VALID_RECORD_CID,
             authorDid: postAuthorDid,
             createdAt: nowIso,
             indexedAt: nowIso,
@@ -326,7 +328,7 @@ Deno.test({
           await ctx.db.models.Record.create([
             {
               uri: soundUri,
-              cid: VALID_BLOB_CID,
+              cid: VALID_RECORD_CID,
               did: postAuthorDid,
               collectionName: "so.sprk.sound.audio",
               rkey: "sound-hydrated",
@@ -337,7 +339,7 @@ Deno.test({
             },
             {
               uri: postUri,
-              cid: VALID_BLOB_CID,
+              cid: VALID_RECORD_CID,
               did: postAuthorDid,
               collectionName: "so.sprk.feed.post",
               rkey: "post-hydrated",
@@ -348,7 +350,7 @@ Deno.test({
             },
             {
               uri: storyUri,
-              cid: VALID_BLOB_CID,
+              cid: VALID_RECORD_CID,
               did: storyAuthorDid,
               collectionName: "so.sprk.story.post",
               rkey: "story-hydrated",
@@ -766,7 +768,7 @@ Deno.test({
           await ctx.db.models.Record.create([
             {
               uri: profileUri,
-              cid: `${VALID_BLOB_CID}profile`,
+              cid: `${VALID_RECORD_CID}profile`,
               did,
               collectionName: "so.sprk.actor.profile",
               rkey: "self",
@@ -781,7 +783,7 @@ Deno.test({
             },
             {
               uri: storyUri,
-              cid: `${VALID_BLOB_CID}story`,
+              cid: `${VALID_RECORD_CID}story`,
               did,
               collectionName: "so.sprk.story.post",
               rkey: "profile-story",
@@ -808,7 +810,7 @@ Deno.test({
 
           await ctx.db.models.Story.create({
             uri: storyUri,
-            cid: `${VALID_BLOB_CID}story`,
+            cid: `${VALID_RECORD_CID}story`,
             authorDid: did,
             createdAt: now,
             indexedAt: now,

@@ -1,6 +1,6 @@
 import { assertEquals } from "@std/assert";
-import { parseCid } from "@atp/lex/data";
-import { AtUri } from "@atp/syntax";
+import { parseCid } from "@atproto/lex-data";
+import { AtUri } from "@atproto/syntax";
 import { type RepoRecord, WriteOpAction } from "@atp/repo";
 import { BackgroundQueue } from "../data-plane/background.ts";
 import { IndexingService } from "../data-plane/indexing/index.ts";
@@ -9,8 +9,10 @@ import { $OutputBody as SearchAudiosOutput } from "../lex/so/sprk/sound/searchAu
 import { $OutputBody as GetAudiosOutput } from "../lex/so/sprk/sound/getAudios.ts";
 import { ATPROTO_CONTENT_LABELERS } from "../api/util.ts";
 
-const VALID_BLOB_CID =
+const VALID_RECORD_CID =
   "bafyreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku";
+const VALID_BLOB_CID =
+  "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku";
 const TEST_LABELER_DID = "did:plc:testlabeler";
 const TEST_LABELER_HEADER = `${TEST_LABELER_DID};redact`;
 
@@ -57,7 +59,7 @@ Deno.test({
       });
       await ctx.db.models.Profile.create({
         uri: `at://${authorDid}/app.bsky.actor.profile/self`,
-        cid: VALID_BLOB_CID,
+        cid: VALID_RECORD_CID,
         authorDid,
         createdAt: nowIso,
         indexedAt: nowIso,
@@ -96,7 +98,7 @@ Deno.test({
       await ctx.db.models.Audio.create([
         {
           uri: chillUri,
-          cid: VALID_BLOB_CID,
+          cid: VALID_RECORD_CID,
           authorDid,
           createdAt: nowIso,
           indexedAt: nowIso,
@@ -108,7 +110,7 @@ Deno.test({
         },
         {
           uri: summerUri,
-          cid: VALID_BLOB_CID,
+          cid: VALID_RECORD_CID,
           authorDid,
           createdAt: nowIso,
           indexedAt: nowIso,
@@ -123,7 +125,7 @@ Deno.test({
       await ctx.db.models.Record.create([
         {
           uri: chillUri,
-          cid: VALID_BLOB_CID,
+          cid: VALID_RECORD_CID,
           did: authorDid,
           collectionName: "so.sprk.sound.audio",
           rkey: "chill",
@@ -134,7 +136,7 @@ Deno.test({
         },
         {
           uri: summerUri,
-          cid: VALID_BLOB_CID,
+          cid: VALID_RECORD_CID,
           did: authorDid,
           collectionName: "so.sprk.sound.audio",
           rkey: "summer",
@@ -155,6 +157,7 @@ Deno.test({
         assertEquals(body.audios.length, 1);
         assertEquals(body.audios[0].uri, summerUri);
         assertEquals(body.audios[0].title, "Summer Vibes");
+        assertEquals(body.audios[0].record.sound, summerRecord.sound);
       });
 
       await t.step("searches sounds by artist details", async () => {
@@ -241,7 +244,7 @@ Deno.test({
         );
         await indexingService.indexRecord(
           new AtUri(chillUri),
-          parseCid(VALID_BLOB_CID),
+          parseCid(VALID_RECORD_CID),
           ({
             ...chillRecord,
             sound: {
@@ -276,7 +279,7 @@ Deno.test({
         });
         await ctx.db.models.Profile.create({
           uri: `at://${plyrAuthorDid}/app.bsky.actor.profile/self`,
-          cid: VALID_BLOB_CID,
+          cid: VALID_RECORD_CID,
           authorDid: plyrAuthorDid,
           createdAt: nowIso,
           indexedAt: nowIso,
@@ -296,7 +299,7 @@ Deno.test({
         );
         await indexingService.indexRecord(
           new AtUri(plyrUri),
-          parseCid(VALID_BLOB_CID),
+          parseCid(VALID_RECORD_CID),
           ({
             $type: "fm.plyr.track",
             title: "Governor's Ball Symphony",
@@ -321,7 +324,7 @@ Deno.test({
         );
         await indexingService.indexRecord(
           new AtUri(plyrUri),
-          parseCid(VALID_BLOB_CID),
+          parseCid(VALID_RECORD_CID),
           ({
             $type: "fm.plyr.track",
             title: "Governor's Ball Symphony Redux",
@@ -350,7 +353,7 @@ Deno.test({
 
         await indexingService.indexRecord(
           new AtUri(lockedBlobTrackUri),
-          parseCid(VALID_BLOB_CID),
+          parseCid(VALID_RECORD_CID),
           ({
             $type: "fm.plyr.track",
             title: "Locked Blob Governor Symphony",

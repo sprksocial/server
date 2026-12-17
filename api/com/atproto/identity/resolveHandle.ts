@@ -1,5 +1,5 @@
-import type { DidString } from "@atp/lex";
-import * as ident from "@atp/syntax";
+import type { DidString } from "@atproto/lex";
+import * as ident from "@atproto/syntax";
 import { InvalidRequestError, Server } from "@atp/xrpc-server";
 
 import { AppContext } from "../../../../context.ts";

@@ -1,7 +1,7 @@
 import * as com from "../lex/com.ts";
 import * as so from "../lex/so.ts";
 
-export type { $Typed, Un$Typed } from "@atp/lex";
+export type { $Typed, Un$Typed } from "@atproto/lex";
 
 export type ProfileRecord = so.sprk.actor.profile.Main;
 export const isProfileRecord = so.sprk.actor.profile.$matches;

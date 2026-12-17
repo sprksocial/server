@@ -1,4 +1,4 @@
-import type { BlobRef } from "@atp/lex";
+import type { BlobRef } from "@atproto/lex";
 
 type BlobJson = BlobRef | {
   $type?: string;
@@ -11,7 +11,7 @@ type BlobJson = BlobRef | {
 
 export const cidFromBlobJson = (json: BlobJson) => {
   // @NOTE below handles the fact that parseRecordBytes() produces raw json rather than lexicon values
-  if (json.$type === "blob") {
+  if ("$type" in json && json.$type === "blob") {
     const ref = json.ref as { $link?: string; toString?: () => string };
     return ref?.$link ?? ref?.toString?.() ?? "";
   }

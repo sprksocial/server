@@ -1,4 +1,4 @@
-import type { CidString } from "@atp/lex";
+import type { CidString } from "@atproto/lex";
 import { InvalidRequestError, Server } from "@atp/xrpc-server";
 
 import { AppContext } from "../../../../context.ts";

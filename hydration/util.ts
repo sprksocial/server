@@ -1,5 +1,5 @@
-import { l, lexParse } from "@atp/lex";
-import { AtUri } from "@atp/syntax";
+import { l, lexParse } from "@atproto/lex";
+import { AtUri } from "@atproto/syntax";
 import { Record } from "../data-plane/routes/records.ts";
 
 export class HydrationMap<T> extends Map<string, T | null> implements Merges {

@@ -1,7 +1,7 @@
-import { DAY, HOUR } from "@atp/common";
+import { DAY, HOUR } from "@atproto/common";
 import { getPds, IdResolver } from "@atp/identity";
-import { Cid, type DidString, l } from "@atp/lex";
-import { parseCid } from "@atp/lex/data";
+import { Cid, type DidString, l } from "@atproto/lex";
+import { parseCid } from "@atproto/lex-data";
 import { Client, XRPCError } from "@atp/xrpc";
 
 import {
@@ -12,7 +12,7 @@ import {
   verifyRepo,
   WriteOpAction,
 } from "@atp/repo";
-import { AtUri } from "@atp/syntax";
+import { AtUri } from "@atproto/syntax";
 import { retryXrpc } from "../../utils/retry.ts";
 import * as com from "../../lex/com.ts";
 import { BackgroundQueue } from "../background.ts";
@@ -30,7 +30,6 @@ import * as Story from "./plugins/story.ts";
 import * as Audio from "./plugins/audio.ts";
 import * as PlyrTrack from "./plugins/plyr-track.ts";
 import * as Labeler from "./plugins/labeler.ts";
-import { RecordProcessor } from "./processor.ts";
 import { ServerConfig } from "../../config.ts";
 import { PushService } from "../../utils/push.ts";
 
@@ -206,7 +205,7 @@ export class IndexingService {
           if (op.op === "delete") {
             await this.deleteRecord(uri);
           } else {
-            const parsed = getAndParseRecord(blocks, cid);
+            const parsed = getAndParseRecord(blocks, op.cid);
             await this.indexRecord(
               uri,
               cid,
@@ -216,7 +215,7 @@ export class IndexingService {
             );
           }
         } catch (err) {
-          if (err instanceof l.ValidationError) {
+          if (err instanceof l.LexValidationError) {
             console.warn(
               "skipping indexing of invalid record",
               { did, commit, uri: uri.toString(), cid: cid.toString() },
@@ -263,9 +262,7 @@ export class IndexingService {
   }
 
   findIndexerForCollection(collection: string) {
-    const indexers = Object.values(
-      this.records as Record<string, RecordProcessor<l.RecordSchema, unknown>>,
-    );
+    const indexers = Object.values(this.records);
     return indexers.find((indexer) => indexer.collection === collection);
   }
 
@@ -337,20 +334,23 @@ export class IndexingService {
   }
 }
 
-type UriAndCid = {
+interface UriAndCid<T extends Cid = Cid> {
   uri: AtUri;
-  cid: Cid;
-};
+  cid: T;
+}
+
+// Keep the repo library's concrete CID for block lookups.
+type CheckoutRecord = UriAndCid<VerifiedRepo["creates"][number]["cid"]>;
 
 type IndexOp =
   | ({
     op: "create" | "update";
-  } & UriAndCid)
+  } & CheckoutRecord)
   | ({ op: "delete" } & UriAndCid);
 
 const findDiffFromCheckout = (
   curr: Record<string, UriAndCid>,
-  checkout: Record<string, UriAndCid>,
+  checkout: Record<string, CheckoutRecord>,
 ): IndexOp[] => {
   const ops: IndexOp[] = [];
   for (const uri of Object.keys(checkout)) {
@@ -377,8 +377,8 @@ const findDiffFromCheckout = (
 const formatCheckout = (
   did: string,
   verifiedRepo: VerifiedRepo,
-): Record<string, UriAndCid> => {
-  const records: Record<string, UriAndCid> = {};
+): Record<string, CheckoutRecord> => {
+  const records: Record<string, CheckoutRecord> = {};
   for (const create of verifiedRepo.creates) {
     const uri = AtUri.make(did, create.collection, create.rkey);
     records[uri.toString()] = {

@@ -1,5 +1,5 @@
-import { Cid } from "@atp/lex";
-import { AtUri } from "@atp/syntax";
+import { Cid } from "@atproto/lex";
+import { AtUri } from "@atproto/syntax";
 import * as so from "../../../lex/so.ts";
 import { BackgroundQueue } from "../../background.ts";
 import { Database } from "../../db/index.ts";

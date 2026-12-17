@@ -1,4 +1,4 @@
-import { ensureValidRecordKey } from "@atp/syntax";
+import { ensureValidRecordKey } from "@atproto/syntax";
 import { InvalidRequestError } from "@atp/xrpc-server";
 import { Document, Query, QueryFilter } from "mongoose";
 

@@ -1,4 +1,4 @@
-import type { DatetimeString } from "@atp/lex";
+import type { DatetimeString } from "@atproto/lex";
 import { InvalidRequestError, Server } from "@atp/xrpc-server";
 
 import { ServerConfig } from "../../../../config.ts";

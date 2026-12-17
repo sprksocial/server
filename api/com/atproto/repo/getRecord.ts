@@ -1,5 +1,5 @@
-import type { AtUriString, CidString, UnknownObject } from "@atp/lex";
-import { AtUri } from "@atp/syntax";
+import type { AtUriString, CidString, LexMap } from "@atproto/lex";
+import { AtUri } from "@atproto/syntax";
 import { InvalidRequestError, Server } from "@atp/xrpc-server";
 
 import { AppContext } from "../../../../context.ts";
@@ -38,7 +38,7 @@ export default function (server: Server, ctx: AppContext) {
         body: {
           uri: uri as AtUriString,
           cid: result.cid as CidString,
-          value: result.record as UnknownObject,
+          value: result.record as LexMap,
         },
       };
     },

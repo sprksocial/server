@@ -1,4 +1,4 @@
-import { dedupeStrs } from "@atp/common";
+import { dedupeStrs } from "@atproto/common";
 import { InvalidRequestError, Server } from "@atp/xrpc-server";
 
 import { AppContext } from "../../../../context.ts";

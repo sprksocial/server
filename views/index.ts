@@ -7,9 +7,13 @@ import type {
   DidString,
   HandleString,
   UriString,
-} from "@atp/lex";
-import { AtUri, INVALID_HANDLE, normalizeDatetimeAlways } from "@atp/syntax";
-import { mapDefined } from "@atp/common";
+} from "@atproto/lex";
+import {
+  AtUri,
+  INVALID_HANDLE,
+  normalizeDatetimeAlways,
+} from "@atproto/syntax";
+import { mapDefined, noUndefinedVals } from "@atproto/common";
 import * as so from "../lex/so.ts";
 import * as fm from "../lex/fm.ts";
 import { cidFromBlobJson } from "./util.ts";
@@ -1024,7 +1028,7 @@ export class Views {
       thumb: asUri(`${this.mediaCdn}/img/medium/${did}/${cid}/webp`),
       fullsize: asUri(`${this.mediaCdn}/img/full/${did}/${cid}/webp`),
       alt: image.alt,
-      aspectRatio: image.aspectRatio,
+      ...(image.aspectRatio && { aspectRatio: image.aspectRatio }),
     };
   }
 
@@ -1040,7 +1044,7 @@ export class Views {
         `${this.mediaCdn}/img/full/${did}/${cidFromBlobJson(img.image)}/webp`,
       ),
       alt: img.alt,
-      aspectRatio: img.aspectRatio,
+      ...(img.aspectRatio && { aspectRatio: img.aspectRatio }),
     }));
     return {
       $type: "so.sprk.media.images#view" as const,
@@ -1063,8 +1067,8 @@ export class Views {
       cid: asCid(cid),
       playlist: asUri(playlist),
       thumbnail: asUri(thumbnail),
-      alt: media.alt,
-      aspectRatio: media.aspectRatio,
+      ...(media.alt !== undefined && { alt: media.alt }),
+      ...(media.aspectRatio && { aspectRatio: media.aspectRatio }),
     };
   }
 
@@ -1119,14 +1123,14 @@ export class Views {
       ? isGatedPlyrTrack
         ? (({ audioBlob: _audioBlob, audioUrl: _audioUrl, ...record }) =>
           record)(plyrRecord)
-        : plyrRecord as Record<string, unknown>
-      : {
+        : plyrRecord
+      : noUndefinedVals({
         title: sparkRecord?.title,
-        origin: sparkRecord?.origin ?? undefined,
-        sound: sparkRecord?.sound ?? undefined,
-        labels: sparkRecord?.labels ?? undefined,
+        origin: sparkRecord?.origin,
+        sound: sparkRecord?.sound,
+        labels: sparkRecord?.labels,
         createdAt: sparkRecord?.createdAt,
-      } as Record<string, unknown>;
+      });
 
     let audioUrl: UriString | undefined;
     const audioBlob = plyrRecord ? plyrRecord.audioBlob : sparkRecord?.sound;
@@ -1361,7 +1365,7 @@ export class Views {
         recordWithSubject = {
           ...recordInfo.record,
           subject: subjectRecord.record,
-          subjectMedia: mediaView,
+          ...(mediaView !== undefined && { subjectMedia: mediaView }),
         } as unknown as typeof recordInfo.record;
       }
     }

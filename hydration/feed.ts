@@ -1,6 +1,6 @@
 import * as so from "../lex/so.ts";
 import * as fm from "../lex/fm.ts";
-import { AtUri } from "@atp/syntax";
+import { AtUri } from "@atproto/syntax";
 import { uriToDid as didFromUri } from "../utils/uris.ts";
 import {
   HydrationMap,

@@ -1,10 +1,10 @@
 import { assertEquals } from "@std/assert";
-import { parseCid } from "@atp/lex/data";
+import { parseCid } from "@atproto/lex-data";
 import * as so from "../lex/so.ts";
 import { Views } from "../views/index.ts";
 
 const DID = "did:plc:testuser";
-const CID = "bafyreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku";
+const CID = "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku";
 
 const videoMedia = so.sprk.media.video.$build({
   video: {

@@ -1,3 +1,4 @@
+import { AtUri } from "@atproto/syntax";
 import { IdResolver } from "@atp/identity";
 import { type RepoRecord, WriteOpAction } from "@atp/repo";
 import { Event as FirehoseEvent, Firehose, MemoryRunner } from "@atp/sync";
@@ -186,10 +187,11 @@ function createFirehose(opts: {
           indexingSvc.indexHandle(evt.did, evt.time),
         ]);
       } else {
+        const uri = new AtUri(evt.uri.toString());
         const indexFn = evt.event === "delete"
-          ? indexingSvc.deleteRecord(evt.uri)
+          ? indexingSvc.deleteRecord(uri)
           : indexingSvc.indexRecord(
-            evt.uri,
+            uri,
             evt.cid,
             evt.record as unknown as RepoRecord,
             evt.event === "create"

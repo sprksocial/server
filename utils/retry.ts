@@ -1,4 +1,4 @@
-import { createRetryable } from "@atp/common";
+import { createRetryable } from "@atproto/common";
 import { ResponseType, XRPCError } from "@atp/xrpc";
 
 export const RETRYABLE_HTTP_STATUS_CODES = new Set([

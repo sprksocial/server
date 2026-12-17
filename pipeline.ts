@@ -1,4 +1,4 @@
-import { mapDefined } from "@atp/common";
+import { mapDefined } from "@atproto/common";
 import { HydrationState } from "./hydration/index.ts";
 
 export type SkeletonFn<Context, Params, Skeleton> = (

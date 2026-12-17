@@ -1,5 +1,5 @@
 import { assert } from "@std/assert";
-import { AtUri } from "@atp/syntax";
+import { AtUri } from "@atproto/syntax";
 import { DataPlane } from "../data-plane/index.ts";
 import * as so from "../lex/so.ts";
 import { uriToDid as didFromUri } from "../utils/uris.ts";
@@ -1072,7 +1072,7 @@ export class Hydrator {
     const uri = new AtUri(uriStr);
     const [did] = await this.actor.getDids([uri.host]);
     if (!did) return uriStr;
-    uri.host = did;
+    uri.hostname = did;
     return uri.toString();
   }
 }

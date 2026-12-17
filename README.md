@@ -29,9 +29,10 @@ This starts MongoDB and the AppView in Docker containers with hot reloading at
 
 2. **Environment setup**: Create `.env` file (see Configuration below)
 
-3. **Start services**:
+3. **Generate the lexicon bindings and start services**
 
 ```bash
+deno task codegen
 deno task dev
 ```
 
@@ -52,6 +53,15 @@ This runs three parallel services:
 - `lexicons/` - AT Protocol lexicon definitions (JSON)
 - `lex/` - Generated TypeScript types from lexicons (`deno task codegen`)
 - `utils/` - Shared utilities (transformers, logger, retry logic)
+
+### Lexicon bindings
+
+Run `deno task codegen` after changing `lexicons/`. Bluesky’s `@atproto/lex`
+rebuilds the ignored `lex/` directory from scratch. The generated modules use
+`@spark/lex` to keep query and procedure registration compatible with the
+current XRPC client and Hono server. Once both use upstream method descriptors,
+remove the `--lib @spark/lex` option and the adapter in `utils/lex.ts` and
+`utils/xrpc-schema.ts`.
 
 ### Data Flow
 

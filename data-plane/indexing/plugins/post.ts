@@ -1,5 +1,5 @@
-import { Cid } from "@atp/lex";
-import { AtUri } from "@atp/syntax";
+import { type Cid, getBlobCidString } from "@atproto/lex";
+import { AtUri } from "@atproto/syntax";
 import * as so from "../../../lex/so.ts";
 import { BackgroundQueue } from "../../background.ts";
 import { Database } from "../../db/index.ts";
@@ -112,7 +112,7 @@ const insertFn = async (
         i: number,
       ) => ({
         position: i,
-        imageCid: img.image.ref.toString(),
+        imageCid: getBlobCidString(img.image),
         alt: img.alt,
       }));
       medias.push(...imagesMedia);
@@ -120,7 +120,7 @@ const insertFn = async (
       const media = postMedia as MediaVideo;
       const videoMedia = {
         postUri: uri.toString(),
-        videoCid: media.video.ref.toString(),
+        videoCid: getBlobCidString(media.video),
         alt: media.alt ?? null,
       };
       medias.push(videoMedia);

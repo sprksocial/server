@@ -1,5 +1,5 @@
-import { Cid, lexParse } from "@atp/lex";
-import { AtUri } from "@atp/syntax";
+import { type Cid, getBlobCidString, lexParse } from "@atproto/lex";
+import { AtUri } from "@atproto/syntax";
 import * as so from "../../../lex/so.ts";
 import { BackgroundQueue } from "../../background.ts";
 import { Database } from "../../db/index.ts";
@@ -123,7 +123,7 @@ const insertFn = async (
   if (isMediaImage(obj.media)) {
     const imageMedia = {
       postUri: uri.toString(),
-      cid: obj.media.image.ref.toString(),
+      cid: getBlobCidString(obj.media.image),
       alt: obj.media.alt as string,
     };
     media = imageMedia;

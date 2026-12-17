@@ -1,4 +1,4 @@
-import type { AtUriString, CidString, DatetimeString } from "@atp/lex";
+import type { AtUriString, CidString, DatetimeString } from "@atproto/lex";
 import { Server } from "@atp/xrpc-server";
 
 import { AppContext } from "../../../../context.ts";

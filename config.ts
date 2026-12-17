@@ -1,5 +1,5 @@
 import * as dotenv from "dotenv";
-import { envInt, envList, envStr } from "@atp/common/server";
+import { envInt, envList, envStr } from "@atproto/common";
 
 dotenv.config({ quiet: true });
 

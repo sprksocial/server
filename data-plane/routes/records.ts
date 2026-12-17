@@ -1,6 +1,6 @@
 import { Database } from "../db/index.ts";
-import { AtUri } from "@atp/syntax";
-import { keyBy } from "@atp/common";
+import { AtUri } from "@atproto/syntax";
+import { keyBy } from "@atproto/common";
 import { Code, compositeTime, DataPlaneError } from "../util.ts";
 import * as so from "../../lex/so.ts";
 

@@ -1,4 +1,9 @@
-import type { AtUriString, CidString, DatetimeString } from "@atp/lex";
+import type {
+  AtUriString,
+  CidString,
+  DatetimeString,
+  LexMap,
+} from "@atproto/lex";
 import { InvalidRequestError, Server } from "@atp/xrpc-server";
 
 import { ServerConfig } from "../../../../config.ts";
@@ -185,10 +190,7 @@ const toThreadValue = (
     return ctx.views.notFoundPost(item.uri);
   }
 
-  const record = JSON.parse(JSON.stringify(item.record)) as Record<
-    string,
-    unknown
-  >;
+  const record = JSON.parse(JSON.stringify(item.record)) as LexMap;
 
   if (item.kind === "post") {
     return {

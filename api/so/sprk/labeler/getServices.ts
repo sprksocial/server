@@ -1,4 +1,4 @@
-import { mapDefined } from "@atp/common";
+import { mapDefined } from "@atproto/common";
 import { AppContext } from "../../../../context.ts";
 import { Server } from "@atp/xrpc-server";
 import * as so from "../../../../lex/so.ts";
